@@ -1,0 +1,13 @@
+.DS_Store
+/node_modules/
+
+# React Router
+/.react-router/
+/build/
+.env
+.lab/tasks
+lighthouse*.html
+lighthouse*.json
+
+# Claude Code: personal overrides of the shared .claude/settings.json
+.claude/settings.local.json

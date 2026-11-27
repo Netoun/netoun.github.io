@@ -1,0 +1,63 @@
+import type { Experience } from "./experiences-data.types";
+
+export const experiences: Experience[] = [
+  {
+    slug: "lonestone",
+    company: "Lonestone",
+    role: "Full-stack engineer",
+    start: "2021-07",
+    location: "Nantes, FR",
+    description:
+      "Shipping production web applications for clients across healthcare, SaaS and corporate platforms.",
+    projects: [
+      {
+        title: "DigiLog",
+        description:
+          "Lead developer of a platform that extracts structured data from traffic regulations for local authorities: OCR, tool-calling LLM agents and an evaluation workbench.",
+        stack: ["React", "NestJS", "MikroORM", "PostgreSQL", "AI", "Queue"],
+      },
+      {
+        title: "Desoutter",
+        description:
+          "Led the development of the corporate website, built with Next.js, Tailwind CSS and TypeScript.",
+        stack: ["Next.js", "Tailwind CSS", "TypeScript"],
+      },
+      {
+        title: "Cuevr",
+        description: "Lead developer of an AI-powered platform for creating commercial proposals.",
+        stack: ["React", "NestJS", "AI", "Queue", "Streaming"],
+      },
+      {
+        title: "Mon Rét@b' d'abord",
+        description:
+          "Lead developer of a web application supporting mental health recovery: self-assessment and wellness tools for people living with conditions such as schizophrenia or bipolar disorder.",
+        stack: ["React", "NestJS", "MikroORM", "PostgreSQL", "Keycloak"],
+      },
+    ],
+    moreProjects: true,
+    stack: [],
+  },
+  {
+    slug: "easilys",
+    company: "Easilys",
+    role: "Full Stack Developer",
+    start: "2019-07",
+    end: "2021-07",
+    location: "Nantes, FR",
+    description: "Developed and maintained a web application for collective catering management.",
+    projects: [],
+    stack: ["Node.js", "Vue", "PostgreSQL"],
+  },
+  {
+    slug: "sogeti",
+    company: "Sogeti",
+    role: "Work-Study Program",
+    start: "2017-09",
+    end: "2019-07",
+    location: "Nantes, FR",
+    description:
+      "Development of new solutions within the innovation pole. Built a GitFlow tool in ReactJS and developed a chatbot using machine learning for emotion understanding.",
+    projects: [],
+    stack: ["React", "Python", "Rust", "TensorFlow", "DialogFlow"],
+  },
+];

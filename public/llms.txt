@@ -1,0 +1,93 @@
+# Nicolas Coulonnier (Netoun)
+
+> Nicolas is a full-stack engineer based in Nantes, France.
+> Currently working at Lonestone as a Full-stack engineer.
+
+## Contact & Links
+- [Website](https://www.netoun.com/)
+- [Labs](https://www.netoun.com/labs/)
+- [GitHub](https://github.com/netoun)
+- [LinkedIn](https://www.linkedin.com/in/nicolas-coulonnier-66416813b/)
+- Location: Nantes, France
+
+## Skills
+### Practice: agents & LLM
+- Agentic workflow: spec → plan → task → review → audit, one commit per task; rules, skills and hooks shared by every agent, wired to MCP tools for browser and IDE checks. Works with Claude Code, Codex, Cursor, opencode. See [AGENTS.md](https://github.com/netoun/netoun.github.io/blob/main/AGENTS.md)
+- Tool-calling LLM pipelines: subagents call tools and return schema-validated output, turning PDFs up to 100+ pages into structured data; every quoted piece of evidence is checked against the source text (AI SDK, zod, queues, OCR; client work: DigiLog)
+- LLM evaluation: ground-truth datasets, field-level accuracy weighted by criticality, prompt and model comparison, replay of past runs (client work: DigiLog)
+- LLMOps: prompts versioned in git and promoted from development to production, every step traced (Langfuse, OpenTelemetry, Sentry; client work: DigiLog)
+
+### Stack (each tool ships in a project, a job, a Lab or this site)
+- Frontend: React, TypeScript, Next.js, Vanilla Extract, Tailwind CSS, React Router, React Aria, anime.js
+- Backend: NestJS, Node.js, PostgreSQL, Drizzle, MikroORM, Bun, Elysia, Cloudflare, Keycloak, Zod, Monorepos, Queues, Streaming
+- Creative: Three.js, Canvas 2D, WebGL, WebGPU
+- Systems & AI: Rust, Python
+- Tooling: Vite, Vitest
+
+## Projects
+### My website
+- URL: [github.com/netoun/netoun.github.io](https://github.com/netoun/netoun.github.io)
+- Description: This site: machine panels on warm paper, built with React Router v8 and Vanilla Extract
+- Tech: React, TypeScript, Vanilla Extract, React Router
+
+### Treashunt
+- URL: [treashunt.com](https://treashunt.com)
+- Description: Personal project - Adventure design platform: create challenges and take them on
+- Tech: React, Drizzle, Cloudflare, Bun, Elysia
+
+### Commun'île
+- URL: [communile.fr](https://communile.fr/)
+- Description: Website of Commun'île, a cooperative running open, convivial places in Nantes, built in a team of three
+- Tech: Astro, TypeScript, Tailwind CSS, anime.js, Cloudflare
+
+### Procedural Maps
+- URL: [r-noise-map.vercel.app](https://r-noise-map.vercel.app/)
+- Description: Browser-based procedural map generator using noise algorithms, rendered with Three.js and Canvas
+- Tech: TypeScript, React, Three.js, Canvas
+
+### Nzoth
+- URL: [github.com/lonestone/nzoth](https://github.com/lonestone/nzoth)
+- Description: NestJS utilities for building RESTful APIs with filtering, pagination, sorting, and Zod validation
+- Tech: TypeScript, NestJS, Zod
+
+### Lonestone Boilerplate
+- URL: [github.com/lonestone/lonestone-boilerplate](https://github.com/lonestone/lonestone-boilerplate)
+- Description: Starter kit for full-stack web apps, SaaS and websites
+- Tech: TypeScript, NestJS, React, Monorepo
+
+## Labs
+Interactive CSS 3D, canvas and shader experiments, each live with its source code, a `man` page and an xray view of its mechanism.
+- [3D Computer](https://www.netoun.com/labs/computer-3d/): A retro computer workstation built entirely with CSS 3D transforms — no WebGL, just perspective and transform-style: preserve-3d.
+- [3D Server Rack](https://www.netoun.com/labs/server-unit-3d/): A stacked server rack in CSS 3D with deterministic, seed-driven status LEDs — resize it, reseed it, spin it around.
+- [Chrome Capture](https://www.netoun.com/labs/chrome-capture/): The polished chrome bezel the process monitor and the Labs index set their captures in — a conic-gradient bezel and a glint that follow the pointer, in CSS.
+- [Glitch Signal Map](https://www.netoun.com/labs/glitch-signal-map/): A Canvas 2D signal grid with a per-cell state machine, pulsing accents and glitchy recalibration — throttled to 30fps.
+- [Cybernetic Glyph Grid](https://www.netoun.com/labs/cybernetic-glyph-grid/): A Canvas 2D grid of hex pairs and glitch glyphs that pulse, flicker and re-randomize on a deterministic timer.
+- [Fake Console](https://www.netoun.com/labs/fake-console/): A log reel that rolls in one seeded line every 500 ms — ten LCG draws a line, the DOM written by hand, no React render per line.
+- [System Metrics Panel](https://www.netoun.com/labs/system-metrics/): A telemetry HUD whose six meters wander ±1 a tick on fixed drift sequences — no random numbers, a pure function of the tick.
+- [Film Grain Shader](https://www.netoun.com/labs/grain-shader/): The paper's film grain — one signed hash per physical pixel — drawn live in WebGL beside the 128 px tile the site bakes from the same function.
+- [Mesh Gradient](https://www.netoun.com/labs/mesh-background/): An animated mesh-gradient background: three drifting colour blobs, a vignette and optional film grain, all in one fragment shader.
+- [Scroll Morph](https://www.netoun.com/labs/scroll-morph/): The hero's frame closing in on the content column as the page scrolls — one clip-path keyframe on a scroll timeline, no scroll listener.
+- [Split-Flap Board](https://www.netoun.com/labs/split-flap/): A departure board in CSS 3D: every flap turns forward through its drum until it lands on its letter, four half-cards and two hinged leaves per character.
+- [Patch Bay](https://www.netoun.com/labs/patch-bay/): Three patch cables that hang, swing and replug: Verlet points under gravity, held together by distance constraints and drawn as one smoothed SVG path each.
+- [ASCII Raymarcher](https://www.netoun.com/labs/ascii-raymarcher/): A signed-distance scene raymarched once per character cell and printed as real text: each cell's brightness picks a Doto glyph from a ramp.
+
+## Professional Experience
+### Lonestone (Jul 2021 - Present)
+- Role: Full-stack engineer
+- Location: Nantes, FR
+- Projects: DigiLog (lead developer: extraction of structured data from traffic regulations for local authorities), Desoutter, Cuevr, Mon Rét@b' d'abord
+
+### Easilys (Jul 2019 - Jul 2021)
+- Role: Full Stack Developer
+- Location: Nantes, FR
+
+### Sogeti (Sep 2017 - Jul 2019)
+- Role: Work-Study Program
+- Location: Nantes, FR
+
+## Languages
+- French (Native)
+- English (Professional)
+
+## Education
+- Master's degree in Computer Science
