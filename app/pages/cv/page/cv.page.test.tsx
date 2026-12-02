@@ -20,7 +20,7 @@ describe("CvPage", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Nicolas Coulonnier");
     expect(
       screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent),
-    ).toEqual(["Experience", "Projects", "Stack", "Agents & LLM", "Education"]);
+    ).toEqual(["Experience", "Projects", "Stack", "Agents & LLM", "Education & languages"]);
   });
 
   it("reads the work log, the projects and the contacts from the site's data", () => {

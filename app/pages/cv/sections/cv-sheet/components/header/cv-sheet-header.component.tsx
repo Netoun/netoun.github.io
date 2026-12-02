@@ -24,10 +24,6 @@ export function CvSheetHeader({ name, tagline, lead, contacts }: CvSheetHeaderPr
         </p>
       </div>
       <div className={styles.readout}>
-        <p className={styles.user}>
-          nicolas<span className={styles.at}>@</span>netoun
-        </p>
-        <span className={styles.underline} aria-hidden="true" />
         <dl className={styles.list}>
           {contacts.map((contact) => (
             <div key={contact.key} className={styles.row}>

@@ -67,28 +67,6 @@ export const readout = style({
   flexDirection: "column",
 });
 
-export const user = style({
-  margin: 0,
-  fontFamily: vars.fontFamily.doto,
-  ...weight(900),
-  fontSize: sheetPx(13),
-  lineHeight: sheetPx(18),
-  letterSpacing: "0.04em",
-});
-
-export const at = style({
-  color: vars.colors.mutedForeground,
-});
-
-export const underline = style({
-  width: sheetPx(14 * 8.2),
-  height: sheetPx(12),
-  marginBottom: sheetPx(2),
-  backgroundImage: `radial-gradient(circle, ${vars.colors.mutedForeground} 0 ${sheetPx(0.9)}, transparent ${sheetPx(1.05)})`,
-  backgroundSize: `${sheetPx(2.9)} 100%`,
-  backgroundRepeat: "repeat-x",
-});
-
 export const list = style({
   margin: 0,
 });

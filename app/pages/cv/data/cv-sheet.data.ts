@@ -20,16 +20,21 @@ import { STACK_DOMAINS, toDomain } from "@/features/skills/data/skill-fetch";
 import { PRACTICES, STACK_TOOLS } from "@/features/skills/data/skills-data";
 import type { StackDomain } from "@/features/skills/data/skills-data.types";
 import {
+  CV_CLIENT_FACTS,
   CV_CLIENTS,
   CV_EDUCATION,
   CV_FOLDED_CLIENTS,
   CV_FOLDED_LEAD,
   CV_JOBS,
+  CV_LANGUAGES,
   CV_LEAD,
   CV_NAME,
   CV_PRACTICE_ORDER,
+  CV_PRACTICE_WITH,
+  CV_PROJECT_TITLES,
   CV_PROJECTS,
   CV_SITE_ONLY_PROJECTS,
+  CV_SITE_ONLY_TOOLS,
   CV_TAGLINE,
   type CvEducation,
 } from "./cv-copy.data";
@@ -42,6 +47,7 @@ export interface CvTool {
 export interface CvClient {
   title: string;
   text: string;
+  facts: string[];
   domain: LaneDomain;
 }
 
@@ -72,7 +78,6 @@ export interface CvProject {
 export interface CvStackGroup {
   domain: StackDomain;
   tools: string[];
-  share: number;
 }
 
 export interface CvContact {
@@ -96,6 +101,7 @@ export interface CvSheet {
   stack: CvStackGroup[];
   practices: CvPractice[];
   education: CvEducation[];
+  languages: string[];
   labsCount: number;
 }
 
@@ -115,7 +121,7 @@ function copyOf(copy: Record<string, string>, key: string): string {
 function practiceOf(id: string): CvPractice {
   const practice = PRACTICES.find((entry) => entry.id === id);
   if (practice === undefined) throw new Error(`skills-data.ts has no practice "${id}"`);
-  return { title: practice.title, tools: practice.with };
+  return { title: practice.title, tools: CV_PRACTICE_WITH[id] ?? practice.with };
 }
 
 const toTools = (names: string[]): CvTool[] =>
@@ -150,8 +156,9 @@ export function toCvSheet(now: string): CvSheet {
   }
 
   const byDomain = new Map<StackDomain, string[]>(STACK_DOMAINS.map((domain) => [domain, []]));
-  for (const tool of STACK_TOOLS) byDomain.get(toDomain(tool))?.push(tool);
-  const largest = Math.max(...[...byDomain.values()].map((tools) => tools.length));
+  for (const tool of STACK_TOOLS) {
+    if (!CV_SITE_ONLY_TOOLS.includes(tool)) byDomain.get(toDomain(tool))?.push(tool);
+  }
 
   return {
     name: CV_NAME,
@@ -173,6 +180,7 @@ export function toCvSheet(now: string): CvSheet {
         .map((commit) => ({
           title: commit.title,
           text: copyOf(CV_CLIENTS, commit.title),
+          facts: CV_CLIENT_FACTS[commit.title] ?? [],
           domain: commit.domain,
         })),
       foldedClients: toFoldedClients(branch.commits, CV_FOLDED_CLIENTS),
@@ -182,18 +190,18 @@ export function toCvSheet(now: string): CvSheet {
       .filter((process) => !CV_SITE_ONLY_PROJECTS.includes(process.id))
       .map((process) => ({
         slug: process.id,
-        title: process.title,
+        title: CV_PROJECT_TITLES[process.id] ?? process.title,
         text: copyOf(CV_PROJECTS, process.id),
         url: process.url,
         address: process.address,
         status: process.status,
       })),
-    stack: STACK_DOMAINS.map((domain) => {
-      const tools = byDomain.get(domain) ?? [];
-      return { domain, tools, share: tools.length / largest };
-    }).filter((group) => group.tools.length > 0),
+    stack: STACK_DOMAINS.map((domain) => ({ domain, tools: byDomain.get(domain) ?? [] })).filter(
+      (group) => group.tools.length > 0,
+    ),
     practices: CV_PRACTICE_ORDER.map(practiceOf),
     education: CV_EDUCATION,
+    languages: CV_LANGUAGES,
     labsCount: EXPERIMENT_SLUGS.length,
   };
 }

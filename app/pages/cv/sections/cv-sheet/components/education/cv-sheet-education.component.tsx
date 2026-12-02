@@ -1,11 +1,13 @@
 import type { CvEducation } from "../../../../data/cv-copy.data";
+import { joinTools } from "../../cv-sheet-metrics";
 import * as styles from "./cv-sheet-education.css";
 
 interface CvSheetEducationProps {
   education: CvEducation[];
+  languages: string[];
 }
 
-export function CvSheetEducation({ education }: CvSheetEducationProps) {
+export function CvSheetEducation({ education, languages }: CvSheetEducationProps) {
   return (
     <ul className={styles.list}>
       {education.map((entry) => (
@@ -16,6 +18,7 @@ export function CvSheetEducation({ education }: CvSheetEducationProps) {
           </p>
         </li>
       ))}
+      {languages.length > 0 && <li>{joinTools(languages)}</li>}
     </ul>
   );
 }

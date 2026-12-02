@@ -103,10 +103,15 @@ export const client = style({
 });
 
 // Padding on the text, not a gap on the list: the lane beside it has to run through.
-export const clientText = style([
-  text,
-  { selectors: { [`${client}:not(:last-child) > &`]: { paddingBottom: sheetPx(CLIENT_GAP) } } },
-]);
+export const clientBody = style({
+  minWidth: 0,
+  selectors: { [`${client}:not(:last-child) > &`]: { paddingBottom: sheetPx(CLIENT_GAP) } },
+});
+
+export const facts = style({
+  margin: 0,
+  color: vars.colors.mutedForeground,
+});
 
 export const clientTitle = style({
   ...weight(600),

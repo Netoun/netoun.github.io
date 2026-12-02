@@ -43,9 +43,7 @@ export function CvSheetSection() {
                 className={clsx(styles.block, styles.spare.projects)}
                 aria-labelledby="cv-projects"
               >
-                <CvSheetTitle id="cv-projects" command="netoun ps --projects">
-                  Projects
-                </CvSheetTitle>
+                <CvSheetTitle id="cv-projects">Projects</CvSheetTitle>
                 <CvSheetProcesses projects={sheet.projects} />
               </section>
             </div>
@@ -59,8 +57,8 @@ export function CvSheetSection() {
                 <CvSheetPractices practices={sheet.practices} />
               </section>
               <section className={styles.block} aria-labelledby="cv-education">
-                <CvSheetTitle id="cv-education">Education</CvSheetTitle>
-                <CvSheetEducation education={sheet.education} />
+                <CvSheetTitle id="cv-education">Education &amp; languages</CvSheetTitle>
+                <CvSheetEducation education={sheet.education} languages={sheet.languages} />
               </section>
               <CvSheetPointer className={styles.pointer} labsCount={sheet.labsCount} />
             </div>

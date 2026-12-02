@@ -3,12 +3,16 @@ import { experiences } from "@/features/experiences/data/experiences-data";
 import { projects } from "@/features/projects/data/projects-data";
 import { PRACTICES, STACK_TOOLS } from "@/features/skills/data/skills-data";
 import {
+  CV_CLIENT_FACTS,
   CV_CLIENTS,
   CV_FOLDED_CLIENTS,
   CV_JOBS,
   CV_PRACTICE_ORDER,
+  CV_PRACTICE_WITH,
+  CV_PROJECT_TITLES,
   CV_PROJECTS,
   CV_SITE_ONLY_PROJECTS,
+  CV_SITE_ONLY_TOOLS,
 } from "./cv-copy.data";
 import { cvFingerprint, toCvSheet } from "./cv-sheet.data";
 
@@ -27,6 +31,15 @@ describe("cv copy", () => {
 
   it("orders every practice, and no other", () => {
     expect(sorted(CV_PRACTICE_ORDER)).toEqual(sorted(PRACTICES.map((practice) => practice.id)));
+  });
+
+  it("only overrides what the site's data names", () => {
+    expect(Object.keys(CV_CLIENTS)).toEqual(expect.arrayContaining(Object.keys(CV_CLIENT_FACTS)));
+    expect(Object.keys(CV_PROJECTS)).toEqual(
+      expect.arrayContaining(Object.keys(CV_PROJECT_TITLES)),
+    );
+    expect(CV_PRACTICE_ORDER).toEqual(expect.arrayContaining(Object.keys(CV_PRACTICE_WITH)));
+    expect(STACK_TOOLS).toEqual(expect.arrayContaining(CV_SITE_ONLY_TOOLS));
   });
 });
 
@@ -61,14 +74,15 @@ describe("toCvSheet", () => {
     });
   });
 
-  it("lists the projects newest first, without the site-only ones, and the whole stack once", () => {
+  it("lists the projects newest first and the stack once, without the site-only entries", () => {
     const dateOf = new Map(projects.map((project) => [project.slug, project.date]));
     const dates = sheet.projects.map((project) => dateOf.get(project.slug));
     expect(dates).toEqual(dates.toSorted().toReversed());
     const slugs = sheet.projects.map((project) => project.slug);
     for (const slug of CV_SITE_ONLY_PROJECTS) expect(slugs).not.toContain(slug);
-    expect(sheet.stack.flatMap((group) => group.tools).toSorted()).toEqual(STACK_TOOLS.toSorted());
-    expect(Math.max(...sheet.stack.map((group) => group.share))).toBe(1);
+    expect(sheet.stack.flatMap((group) => group.tools).toSorted()).toEqual(
+      STACK_TOOLS.filter((tool) => !CV_SITE_ONLY_TOOLS.includes(tool)).toSorted(),
+    );
   });
 });
 

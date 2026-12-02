@@ -1,8 +1,12 @@
 import { style } from "@vanilla-extract/css";
 import { vars } from "@styles/theme.css";
 import { weight } from "@styles/weight";
+import { sheetPx } from "../../cv-sheet-metrics";
 
 export const list = style({
+  display: "flex",
+  flexDirection: "column",
+  gap: sheetPx(6),
   margin: 0,
   padding: 0,
   listStyle: "none",

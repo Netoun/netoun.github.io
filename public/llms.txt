@@ -87,7 +87,7 @@ Interactive CSS 3D, canvas and shader experiments, each live with its source cod
 
 ## Languages
 - French (Native)
-- English (Professional)
+- English
 
 ## Education
-- Master's degree in Computer Science
+- Mastère Expert en Informatique et Système d'Information, EPSI Nantes

@@ -1,9 +1,7 @@
-import { createVar, style, styleVariants } from "@vanilla-extract/css";
+import { style, styleVariants } from "@vanilla-extract/css";
 import { vars } from "@styles/theme.css";
 import { laneColors } from "@/features/experiences/components/experience-log/experience-log.css";
 import { dotoLabel, sheetPx } from "../../cv-sheet-metrics";
-
-export const shareVar = createVar();
 
 export const groups = style({
   display: "flex",
@@ -15,7 +13,7 @@ export const groups = style({
 export const meterRow = style({
   ...dotoLabel,
   display: "grid",
-  gridTemplateColumns: `${sheetPx(100)} minmax(0, 1fr) ${sheetPx(20)}`,
+  gridTemplateColumns: `${sheetPx(100)} minmax(0, 1fr)`,
   alignItems: "center",
   columnGap: sheetPx(6),
   margin: 0,
@@ -23,9 +21,9 @@ export const meterRow = style({
   textTransform: "uppercase",
 });
 
+// One length for every domain: the bar carries the domain's colour, not a level.
 const meter = style({
   height: sheetPx(8),
-  width: `calc(${shareVar} * 100%)`,
 });
 
 export const meters = styleVariants(
@@ -37,12 +35,6 @@ export const meters = styleVariants(
     },
   ],
 );
-
-export const count = style({
-  textAlign: "right",
-  color: vars.colors.mutedForeground,
-  fontVariantNumeric: "tabular-nums",
-});
 
 export const tools = style({
   margin: 0,

@@ -1,4 +1,5 @@
 import type { CvJob } from "../../../../data/cv-sheet.data";
+import { joinTools } from "../../cv-sheet-metrics";
 import { CvSheetLane } from "../lane/cv-sheet-lane.component";
 import { CvSheetTools } from "../tools/cv-sheet-tools.component";
 import * as styles from "./cv-sheet-log.css";
@@ -32,9 +33,14 @@ export function CvSheetLog({ jobs }: CvSheetLogProps) {
                 {job.clients.map((client) => (
                   <li key={client.title} className={styles.client}>
                     <CvSheetLane domain={client.domain} />
-                    <p className={styles.clientText}>
-                      <span className={styles.clientTitle}>{client.title}</span> — {client.text}
-                    </p>
+                    <div className={styles.clientBody}>
+                      <p className={styles.text}>
+                        <span className={styles.clientTitle}>{client.title}</span> — {client.text}
+                      </p>
+                      {client.facts.length > 0 && (
+                        <p className={styles.facts}>{joinTools(client.facts)}</p>
+                      )}
+                    </div>
                   </li>
                 ))}
                 {(job.foldedClients || job.moreClients) && (
