@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import { siteStatus } from "@/features/site/data/site-status.data";
+import type { CvLocale } from "../../data/cv-copy.data";
 import { cvFingerprint, toCvSheet } from "../../data/cv-sheet.data";
 import { CvSheetEducation } from "./components/education/cv-sheet-education.component";
 import { CvSheetHeader } from "./components/header/cv-sheet-header.component";
@@ -14,8 +15,13 @@ import * as styles from "./cv-sheet.css";
 
 const BUILD_MONTH = __BUILD_DATE__.slice(0, 7);
 
-export function CvSheetSection() {
-  const sheet = toCvSheet(BUILD_MONTH);
+interface CvSheetSectionProps {
+  locale: CvLocale;
+}
+
+export function CvSheetSection({ locale }: CvSheetSectionProps) {
+  const sheet = toCvSheet(BUILD_MONTH, locale);
+  const { sections } = sheet.labels;
 
   return (
     <div className={styles.frame}>
@@ -35,32 +41,36 @@ export function CvSheetSection() {
                 aria-labelledby="cv-experience"
               >
                 <CvSheetTitle id="cv-experience" command="git log --graph">
-                  Experience
+                  {sections.experience}
                 </CvSheetTitle>
-                <CvSheetLog jobs={sheet.jobs} />
+                <CvSheetLog jobs={sheet.jobs} moreLabel={sheet.labels.moreClients} />
               </section>
               <section
                 className={clsx(styles.block, styles.spare.projects)}
                 aria-labelledby="cv-projects"
               >
-                <CvSheetTitle id="cv-projects">Projects</CvSheetTitle>
+                <CvSheetTitle id="cv-projects">{sections.projects}</CvSheetTitle>
                 <CvSheetProcesses projects={sheet.projects} />
               </section>
             </div>
             <div className={styles.column}>
               <section className={styles.block} aria-labelledby="cv-stack">
-                <CvSheetTitle id="cv-stack">Stack</CvSheetTitle>
+                <CvSheetTitle id="cv-stack">{sections.stack}</CvSheetTitle>
                 <CvSheetStack groups={sheet.stack} />
               </section>
               <section className={styles.block} aria-labelledby="cv-practices">
-                <CvSheetTitle id="cv-practices">Agents &amp; LLM</CvSheetTitle>
+                <CvSheetTitle id="cv-practices">{sections.practices}</CvSheetTitle>
                 <CvSheetPractices practices={sheet.practices} />
               </section>
               <section className={styles.block} aria-labelledby="cv-education">
-                <CvSheetTitle id="cv-education">Education &amp; languages</CvSheetTitle>
+                <CvSheetTitle id="cv-education">{sections.education}</CvSheetTitle>
                 <CvSheetEducation education={sheet.education} languages={sheet.languages} />
               </section>
-              <CvSheetPointer className={styles.pointer} labsCount={sheet.labsCount} />
+              <CvSheetPointer
+                className={styles.pointer}
+                label={sheet.labels.pointerLabel}
+                text={sheet.labels.pointer}
+              />
             </div>
           </div>
           <CvSheetStatus

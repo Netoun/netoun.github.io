@@ -32,12 +32,19 @@ export function monthsBetween(start: string, end: string): number {
   return Math.max(0, monthIndex(end) - monthIndex(start));
 }
 
-export function formatDuration(months: number): string {
+export interface DurationUnits {
+  year: string;
+  month: string;
+}
+
+const DURATION_UNITS: DurationUnits = { year: "Y", month: "M" };
+
+export function formatDuration(months: number, units: DurationUnits = DURATION_UNITS): string {
   const years = Math.floor(months / 12);
   const rest = months % 12;
-  if (years > 0 && rest > 0) return `${years}Y ${rest}M`;
-  if (years > 0) return `${years}Y`;
-  return `${rest}M`;
+  if (years > 0 && rest > 0) return `${years}${units.year} ${rest}${units.month}`;
+  if (years > 0) return `${years}${units.year}`;
+  return `${rest}${units.month}`;
 }
 
 export function formatYearMonth(yearMonth: string): string {

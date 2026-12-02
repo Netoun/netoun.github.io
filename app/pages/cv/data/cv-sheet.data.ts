@@ -16,27 +16,22 @@ import {
 } from "@/features/projects/data/project-processes";
 import { projects } from "@/features/projects/data/projects-data";
 import { contactLinks, type ContactLink } from "@/features/site/data/contact-links.data";
+import { SITE_URL } from "@/features/site/data/site";
 import { STACK_DOMAINS, toDomain } from "@/features/skills/data/skill-fetch";
 import { PRACTICES, STACK_TOOLS } from "@/features/skills/data/skills-data";
 import type { StackDomain } from "@/features/skills/data/skills-data.types";
 import {
-  CV_CLIENT_FACTS,
-  CV_CLIENTS,
-  CV_EDUCATION,
+  CV_COPY,
   CV_FOLDED_CLIENTS,
-  CV_FOLDED_LEAD,
-  CV_JOBS,
-  CV_LANGUAGES,
-  CV_LEAD,
+  CV_LOCALES,
   CV_NAME,
   CV_PRACTICE_ORDER,
-  CV_PRACTICE_WITH,
   CV_PROJECT_TITLES,
-  CV_PROJECTS,
   CV_SITE_ONLY_PROJECTS,
   CV_SITE_ONLY_TOOLS,
-  CV_TAGLINE,
+  type CvCopy,
   type CvEducation,
+  type CvLocale,
 } from "./cv-copy.data";
 
 export interface CvTool {
@@ -61,6 +56,7 @@ export interface CvJob {
   domain: LaneDomain;
   text: string;
   tools: CvTool[];
+  toolsLabel: string;
   clients: CvClient[];
   foldedClients?: string;
   moreClients: boolean;
@@ -77,6 +73,7 @@ export interface CvProject {
 
 export interface CvStackGroup {
   domain: StackDomain;
+  label: string;
   tools: string[];
 }
 
@@ -91,7 +88,16 @@ export interface CvPractice {
   tools: string[];
 }
 
+export interface CvSheetLabels {
+  sections: CvCopy["sections"];
+  moreClients: string;
+  pointer: string;
+  pointerLabel: string;
+}
+
 export interface CvSheet {
+  locale: CvLocale;
+  labels: CvSheetLabels;
   name: string;
   tagline: string;
   lead: string;
@@ -102,14 +108,13 @@ export interface CvSheet {
   practices: CvPractice[];
   education: CvEducation[];
   languages: string[];
-  labsCount: number;
 }
 
-function toFoldedClients(commits: { title: string }[], folded: string[]): string | undefined {
+function toFoldedClients(commits: { title: string }[], lead: string): string | undefined {
   const titles = commits
-    .filter((commit) => folded.includes(commit.title))
+    .filter((commit) => CV_FOLDED_CLIENTS.includes(commit.title))
     .map((commit) => commit.title);
-  return titles.length > 0 ? `${CV_FOLDED_LEAD} ${titles.join(", ")}` : undefined;
+  return titles.length > 0 ? `${lead} ${titles.join(", ")}` : undefined;
 }
 
 function copyOf(copy: Record<string, string>, key: string): string {
@@ -118,10 +123,13 @@ function copyOf(copy: Record<string, string>, key: string): string {
   return text;
 }
 
-function practiceOf(id: string): CvPractice {
+function practiceOf(id: string, copy: CvCopy): CvPractice {
   const practice = PRACTICES.find((entry) => entry.id === id);
   if (practice === undefined) throw new Error(`skills-data.ts has no practice "${id}"`);
-  return { title: practice.title, tools: CV_PRACTICE_WITH[id] ?? practice.with };
+  return {
+    title: copy.practiceTitles?.[id] ?? practice.title,
+    tools: copy.practiceWith[id] ?? practice.with,
+  };
 }
 
 const toTools = (names: string[]): CvTool[] =>
@@ -136,7 +144,11 @@ function contactOf(link: ContactLink): CvContact {
   return { key: link.label, value, href: link.url };
 }
 
-export function toCvSheet(now: string): CvSheet {
+export function toCvSheet(now: string, locale: CvLocale): CvSheet {
+  const copy = CV_COPY[locale];
+  const month = copy.dates?.month ?? formatYearMonth;
+  const span = (months: number) => formatDuration(months, copy.dates?.units);
+  const host = new URL(SITE_URL).hostname;
   const branches = toBranches(experiences, now);
   const first = branches.at(-1);
   const current = branches.find((branch) => branch.isOpen) ?? branches[0];
@@ -146,12 +158,12 @@ export function toCvSheet(now: string): CvSheet {
   const contacts: CvContact[] = [
     ...(mail ? [contactOf(mail)] : []),
     ...profiles.map(contactOf),
-    { key: "Location", value: current.location },
+    { key: copy.contacts.location, value: current.location },
   ];
   if (first) {
     contacts.push({
       key: "Uptime",
-      value: `${formatDuration(monthsBetween(first.start, now))} · since ${formatYearMonth(first.start)}`,
+      value: `${span(monthsBetween(first.start, now))} · ${copy.contacts.since} ${month(first.start)}`,
     });
   }
 
@@ -161,29 +173,37 @@ export function toCvSheet(now: string): CvSheet {
   }
 
   return {
+    locale,
+    labels: {
+      sections: copy.sections,
+      moreClients: copy.moreClients,
+      pointer: copy.pointer(EXPERIMENT_SLUGS.length),
+      pointerLabel: copy.moreOn(host),
+    },
     name: CV_NAME,
-    tagline: CV_TAGLINE,
-    lead: CV_LEAD,
+    tagline: copy.tagline,
+    lead: copy.lead,
     contacts,
     jobs: branches.map((branch) => ({
       slug: branch.slug,
       company: branch.company,
-      role: branch.role,
-      period: `${branch.startLabel} – ${branch.endLabel}`,
-      duration: branch.duration,
+      role: copy.roles?.[branch.slug] ?? branch.role,
+      period: `${month(branch.start)} – ${branch.end ? month(branch.end) : (copy.dates?.now ?? branch.endLabel)}`,
+      duration: span(branch.months),
       isOpen: branch.isOpen,
       domain: branch.domain,
-      text: copyOf(CV_JOBS, branch.slug),
+      text: copyOf(copy.jobs, branch.slug),
       tools: toTools(branch.stack),
+      toolsLabel: copy.stackOf(branch.company),
       clients: branch.commits
         .filter((commit) => !CV_FOLDED_CLIENTS.includes(commit.title))
         .map((commit) => ({
           title: commit.title,
-          text: copyOf(CV_CLIENTS, commit.title),
-          facts: CV_CLIENT_FACTS[commit.title] ?? [],
+          text: copyOf(copy.clients, commit.title),
+          facts: copy.clientFacts[commit.title] ?? [],
           domain: commit.domain,
         })),
-      foldedClients: toFoldedClients(branch.commits, CV_FOLDED_CLIENTS),
+      foldedClients: toFoldedClients(branch.commits, copy.foldedLead),
       moreClients: branch.moreProjects,
     })),
     projects: sortProcesses(toProcesses(projects), DEFAULT_SORT)
@@ -191,18 +211,19 @@ export function toCvSheet(now: string): CvSheet {
       .map((process) => ({
         slug: process.id,
         title: CV_PROJECT_TITLES[process.id] ?? process.title,
-        text: copyOf(CV_PROJECTS, process.id),
+        text: copyOf(copy.projects, process.id),
         url: process.url,
         address: process.address,
         status: process.status,
       })),
-    stack: STACK_DOMAINS.map((domain) => ({ domain, tools: byDomain.get(domain) ?? [] })).filter(
-      (group) => group.tools.length > 0,
-    ),
-    practices: CV_PRACTICE_ORDER.map(practiceOf),
-    education: CV_EDUCATION,
-    languages: CV_LANGUAGES,
-    labsCount: EXPERIMENT_SLUGS.length,
+    stack: STACK_DOMAINS.map((domain) => ({
+      domain,
+      label: copy.domains[domain],
+      tools: byDomain.get(domain) ?? [],
+    })).filter((group) => group.tools.length > 0),
+    practices: CV_PRACTICE_ORDER.map((id) => practiceOf(id, copy)),
+    education: copy.education,
+    languages: copy.languages,
   };
 }
 
@@ -210,7 +231,8 @@ const FINGERPRINT_MONTH = "1970-01";
 
 export function cvFingerprint(): string {
   let hash = 0x811c9dc5;
-  for (const char of JSON.stringify(toCvSheet(FINGERPRINT_MONTH))) {
+  const sheets = CV_LOCALES.map((locale) => toCvSheet(FINGERPRINT_MONTH, locale));
+  for (const char of JSON.stringify(sheets)) {
     hash ^= char.codePointAt(0) ?? 0;
     hash = Math.imul(hash, 0x01000193);
   }

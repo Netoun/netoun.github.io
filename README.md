@@ -83,21 +83,21 @@ bun run build      # prerender every route to build/client + sitemap.xml
 <details>
 <summary>All scripts</summary>
 
-| Script                          | What it does                                                            |
-| ------------------------------- | ----------------------------------------------------------------------- |
-| `dev`                           | Dev server with HMR at https://netoun.localhost (portless)              |
-| `dev:vite`                      | Same, plain Vite on a port (no proxy)                                   |
-| `build`                         | Prerender every route to `build/client` + `sitemap.xml`                 |
-| `check`                         | `typecheck` + `lint` + `fmt:check` + `test:run`                         |
-| `typecheck`                     | Route typegen + `tsc`                                                   |
-| `lint`                          | oxlint                                                                  |
-| `fmt` · `fmt:check`             | oxfmt, write · check                                                    |
-| `test` · `test:run` · `test:ui` | Vitest, watch · single run · UI                                         |
-| `knip`                          | Unused files, exports and dependencies                                  |
-| `generate-assets`               | `favicon.ico`, `apple-touch-icon.png` and the Open Graph image          |
-| `generate-grain-tile`           | Bake the paper's film grain into `public/images/grain-tile@{1,2}x.webp` |
-| `generate-logo-ascii`           | Print `public/logo.svg` as the Skills section's ASCII logo              |
-| `generate-cv`                   | Build, then print `/cv/` to `public/nicolas-coulonnier-cv.pdf` (Chrome) |
+| Script                          | What it does                                                               |
+| ------------------------------- | -------------------------------------------------------------------------- |
+| `dev`                           | Dev server with HMR at https://netoun.localhost (portless)                 |
+| `dev:vite`                      | Same, plain Vite on a port (no proxy)                                      |
+| `build`                         | Prerender every route to `build/client` + `sitemap.xml`                    |
+| `check`                         | `typecheck` + `lint` + `fmt:check` + `test:run`                            |
+| `typecheck`                     | Route typegen + `tsc`                                                      |
+| `lint`                          | oxlint                                                                     |
+| `fmt` · `fmt:check`             | oxfmt, write · check                                                       |
+| `test` · `test:run` · `test:ui` | Vitest, watch · single run · UI                                            |
+| `knip`                          | Unused files, exports and dependencies                                     |
+| `generate-assets`               | `favicon.ico`, `apple-touch-icon.png` and the Open Graph image             |
+| `generate-grain-tile`           | Bake the paper's film grain into `public/images/grain-tile@{1,2}x.webp`    |
+| `generate-logo-ascii`           | Print `public/logo.svg` as the Skills section's ASCII logo                 |
+| `generate-cv`                   | Build, then print `/cv/` and `/cv/fr/` to their PDFs in `public/` (Chrome) |
 
 </details>
 

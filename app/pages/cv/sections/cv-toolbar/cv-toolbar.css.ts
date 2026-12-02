@@ -46,6 +46,19 @@ export const separator = style({
   color: vars.colors.mutedForeground,
 });
 
+export const actions = style({
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  columnGap: vars.spacing.lg,
+});
+
+// The language being read: underlined like a hovered link, and not a link.
+export const active = style({
+  textDecoration: "underline",
+  textUnderlineOffset: "0.3em",
+});
+
 export const current = style({
   color: vars.colors.mutedForeground,
   textTransform: "none",

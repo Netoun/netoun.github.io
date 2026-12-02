@@ -29,7 +29,7 @@ bun run fmt          # oxfmt --write
 bun run test         # vitest watch
 bun run test:run     # vitest single run
 bun run knip         # unused files / exports / deps
-bun run generate-cv  # build, print /cv/ to public/nicolas-coulonnier-cv.pdf (needs Chrome), update its lock
+bun run generate-cv  # build, print /cv/ and /cv/fr/ to public/nicolas-coulonnier-cv{,-fr}.pdf (needs Chrome), update their lock
 bunx vitest run app/components/primitives/button/button.test.tsx   # one test file
 ```
 
@@ -38,7 +38,7 @@ bunx vitest run app/components/primitives/button/button.test.tsx   # one test fi
 ```
 app/
   root.tsx                  # <html> layout, fonts, JSON-LD, ErrorBoundary
-  routes.ts                 # / → welcome · /labs → labs layout (index + :slug) · /misc → redirect · /cv → résumé (noindex) · * → not-found
+  routes.ts                 # / → welcome · /labs → labs layout (index + :slug) · /misc → redirect · /cv, /cv/fr → résumé, English and French (noindex) · * → not-found
   components/               # shared UI — must NOT import features/ or pages/ (lint-enforced)
     layouts/                #   container, content-section, error-screen, feature-header, footer, footer-slim
     primitives/             #   button, glyph, slider, tag, terminal-buttons, icons
@@ -108,7 +108,7 @@ Labs experiments may import components from any domain — showcasing them is th
 - One `<h1>` per page. Interactive primitives via React Aria Components — no raw native substitutes.
 - Visible `:focus-visible` on everything interactive; WCAG AA contrast.
 - `public/llms.txt`, `public/robots.txt`, and the build-generated `sitemap.xml` must stay consistent with real routes and content.
-- The résumé: `/cv/` prints one A4 sheet from the site's data (`pages/cv/data/cv-sheet.data.ts`), with condensed copy in `cv-copy.data.ts`; it is prerendered but `noindex` and out of the sitemap (`UNLISTED_PATHS` in `vite.config.ts`). The PDF is a committed file: after any change to the data it reads, run `bun run generate-cv`, or `cv-pdf-lock.test.ts` fails. Decoration on the sheet (logo, git lanes, prompts) is drawn, never typed, so the PDF's text is what a résumé parser should read. The links to it (hero popover, home footer) show only while `RESUME_IS_PUBLISHED` (`features/site/data/resume.data.ts`) is on.
+- The résumé: `/cv/` (English) and `/cv/fr/` (French) print one A4 sheet each from the site's data (`pages/cv/data/cv-sheet.data.ts`), with condensed copy per locale in `cv-copy.data.ts` (`CV_COPY`: a locale also says again what the site's data only says in English: roles, practice titles, dates); both are prerendered but `noindex` and out of the sitemap (`UNLISTED_PATHS` in `vite.config.ts`). The PDFs are committed files, one per locale (`RESUME_FILES`): after any change to the data they read, run `bun run generate-cv`, or `cv-pdf-lock.test.ts` fails (one fingerprint covers both sheets). The site's own links download the English one; the French one is reached from the `/cv/` toolbar. Decoration on the sheet (logo, git lanes, prompts) is drawn, never typed, so the PDF's text is what a résumé parser should read. The links to it (hero popover, home footer) show only while `RESUME_IS_PUBLISHED` (`features/site/data/resume.data.ts`) is on.
 - Labs URLs end with a slash everywhere (links, canonical, sitemap, `_redirects`): Pages serves `labs/index.html` there and 308s the slashless form. Unknown paths get `404.html`, a copy of the SPA fallback made in `react-router.config.ts › buildEnd`; the `*` route (`pages/not-found`, the 404 and its game) renders it, and the root `ErrorBoundary` only handles thrown errors.
 
 ## Analytics

@@ -4,12 +4,17 @@ import { describe, expect, it } from "vitest";
 import { toAddress } from "@/features/projects/data/project-processes";
 import { projects } from "@/features/projects/data/projects-data";
 import { contactLinks } from "@/features/site/data/contact-links.data";
+import CvFrPage, { meta as frenchMeta } from "./cv-fr.page";
 import CvPage, { meta } from "./cv.page";
 
-function renderPage() {
-  const router = createMemoryRouter([{ path: "/cv/", element: <CvPage /> }], {
-    initialEntries: ["/cv/"],
-  });
+function renderPage(path = "/cv/") {
+  const router = createMemoryRouter(
+    [
+      { path: "/cv/", element: <CvPage /> },
+      { path: "/cv/fr/", element: <CvFrPage /> },
+    ],
+    { initialEntries: [path] },
+  );
   return render(<RouterProvider router={router} />);
 }
 
@@ -59,5 +64,45 @@ describe("CvPage", () => {
       "/",
     );
     expect(meta()).toContainEqual({ name: "robots", content: "noindex, follow" });
+  });
+
+  it("offers the French sheet", () => {
+    renderPage();
+    const languages = screen.getByRole("navigation", { name: "Language" });
+    expect(within(languages).getByRole("link", { name: "Français" })).toHaveAttribute(
+      "href",
+      "/cv/fr/",
+    );
+    expect(within(languages).queryByRole("link", { name: "English" })).not.toBeInTheDocument();
+  });
+});
+
+describe("CvFrPage", () => {
+  it("prints the same sheet in French, and says so", () => {
+    renderPage("/cv/fr/");
+    expect(screen.getByRole("main")).toHaveAttribute("lang", "fr");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Nicolas Coulonnier");
+    expect(
+      screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent),
+    ).toEqual(["Expérience", "Projets", "Stack", "Agents & LLM", "Formation & langues"]);
+  });
+
+  it("offers its own PDF and the English sheet, and stays out of search", () => {
+    renderPage("/cv/fr/");
+    expect(screen.getByRole("link", { name: /télécharger le pdf/i })).toHaveAttribute(
+      "href",
+      "/nicolas-coulonnier-cv-fr.pdf",
+    );
+    const languages = screen.getByRole("navigation", { name: "Langue" });
+    expect(within(languages).getByRole("link", { name: "English" })).toHaveAttribute(
+      "href",
+      "/cv/",
+    );
+    expect(frenchMeta()).toContainEqual({ name: "robots", content: "noindex, follow" });
+    expect(frenchMeta()).toContainEqual({
+      tagName: "link",
+      rel: "canonical",
+      href: expect.stringMatching(/\/cv\/fr\/$/),
+    });
   });
 });

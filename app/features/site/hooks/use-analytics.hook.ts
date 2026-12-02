@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router";
 import { ANALYTICS_ORIGIN } from "@/features/site/data/analytics.data";
-import { RESUME_HREF } from "@/features/site/data/resume.data";
+import { RESUME_FILES } from "@/features/site/data/resume.data";
 
 interface Click {
   name: string;
@@ -19,7 +19,7 @@ export function describeClick(link: HTMLAnchorElement): Click | undefined {
   if (url.origin !== window.location.origin) {
     return { name: `outbound-${url.hostname}`, title: url.href };
   }
-  if (url.pathname === RESUME_HREF) {
+  if (Object.values(RESUME_FILES).some((file) => url.pathname === `/${file}`)) {
     return { name: "cv-download", title: window.location.pathname };
   }
   return undefined;

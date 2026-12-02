@@ -6,7 +6,7 @@ import { EXPERIMENT_SLUGS } from "./app/features/labs/data/experiment-slugs";
 export default {
   ssr: false,
   async prerender() {
-    return ["/", "/labs", ...EXPERIMENT_SLUGS.map((slug) => `/labs/${slug}`), "/cv"];
+    return ["/", "/labs", ...EXPERIMENT_SLUGS.map((slug) => `/labs/${slug}`), "/cv", "/cv/fr"];
   },
   async buildEnd({ reactRouterConfig }) {
     const client = path.join(reactRouterConfig.buildDirectory, "client");

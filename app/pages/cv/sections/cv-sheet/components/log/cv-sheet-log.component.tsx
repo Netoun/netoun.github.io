@@ -6,9 +6,10 @@ import * as styles from "./cv-sheet-log.css";
 
 interface CvSheetLogProps {
   jobs: CvJob[];
+  moreLabel: string;
 }
 
-export function CvSheetLog({ jobs }: CvSheetLogProps) {
+export function CvSheetLog({ jobs, moreLabel }: CvSheetLogProps) {
   return (
     <ol className={styles.log}>
       {jobs.map((job, index) => (
@@ -25,9 +26,7 @@ export function CvSheetLog({ jobs }: CvSheetLogProps) {
               </p>
             </div>
             <p className={styles.text}>{job.text}</p>
-            {job.tools.length > 0 && (
-              <CvSheetTools tools={job.tools} label={`${job.company} stack`} />
-            )}
+            {job.tools.length > 0 && <CvSheetTools tools={job.tools} label={job.toolsLabel} />}
             {job.clients.length > 0 && (
               <ul className={styles.clients}>
                 {job.clients.map((client) => (
@@ -47,7 +46,7 @@ export function CvSheetLog({ jobs }: CvSheetLogProps) {
                   <li className={styles.more}>
                     <span className={styles.elision} aria-hidden="true" />
                     <span>
-                      {[job.foldedClients, job.moreClients ? "more client work, not listed" : null]
+                      {[job.foldedClients, job.moreClients ? moreLabel : null]
                         .filter(Boolean)
                         .join(" · ")}
                     </span>

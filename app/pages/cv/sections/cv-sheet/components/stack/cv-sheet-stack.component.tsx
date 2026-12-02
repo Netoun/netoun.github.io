@@ -1,15 +1,6 @@
-import type { StackDomain } from "@/features/skills/data/skills-data.types";
 import type { CvStackGroup } from "../../../../data/cv-sheet.data";
 import { joinTools } from "../../cv-sheet-metrics";
 import * as styles from "./cv-sheet-stack.css";
-
-const DOMAIN_LABEL: Record<StackDomain, string> = {
-  frontend: "Frontend",
-  backend: "Backend",
-  creative: "Creative",
-  systems: "Systems & AI",
-  tooling: "Tooling",
-};
 
 interface CvSheetStackProps {
   groups: CvStackGroup[];
@@ -21,7 +12,7 @@ export function CvSheetStack({ groups }: CvSheetStackProps) {
       {groups.map((group) => (
         <div key={group.domain}>
           <dt className={styles.meterRow}>
-            <span>{DOMAIN_LABEL[group.domain]}</span>
+            <span>{group.label}</span>
             <span className={styles.meters[group.domain]} aria-hidden="true" />
           </dt>
           <dd className={styles.tools}>{joinTools(group.tools)}</dd>

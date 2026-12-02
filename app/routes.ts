@@ -8,5 +8,6 @@ export default [
   ]),
   route("misc", "pages/labs/page/misc-redirect.page.tsx"),
   route("cv", "pages/cv/page/cv.page.tsx"),
+  route("cv/fr", "pages/cv/page/cv-fr.page.tsx"),
   route("*", "pages/not-found/page/not-found.page.tsx"),
 ] satisfies RouteConfig;

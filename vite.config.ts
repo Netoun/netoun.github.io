@@ -9,9 +9,15 @@ import { rawCssTsPlugin } from "./vite-raw-css-ts.ts";
 
 const SITE_URL = "https://www.netoun.com";
 
-const PRERENDERED_PATHS = ["/", "/labs", ...EXPERIMENT_SLUGS.map((slug) => `/labs/${slug}`), "/cv"];
+const PRERENDERED_PATHS = [
+  "/",
+  "/labs",
+  ...EXPERIMENT_SLUGS.map((slug) => `/labs/${slug}`),
+  "/cv",
+  "/cv/fr",
+];
 
-const UNLISTED_PATHS = new Set(["/cv"]);
+const UNLISTED_PATHS = new Set(["/cv", "/cv/fr"]);
 
 function sitemapPriority(path: string): string {
   if (path === "/") return "1.0";
