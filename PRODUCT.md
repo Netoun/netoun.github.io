@@ -51,7 +51,7 @@ Success = peers explore the Labs and share them; visitors leave knowing what Nic
 - **Absent — never fabricate:** testimonials, client quotes, metrics, awards, press.
 - **Resolved inconsistencies (Nicolas, 2026-09-27/28):**
   - Profiles: `contact-links.data.ts` is the source (`github.com/netoun`, `linkedin.com/in/nicolas-coulonnier-66416813b`); the JSON-LD `sameAs` reads it, `public/llms.txt` matches it.
-  - Role label: "Full-stack engineer" everywhere (hero, Lonestone role, home title, JSON-LD `jobTitle`, llms.txt). Past job titles (Easilys "Full Stack Developer") stay as they were.
+  - Role label: "Full-stack engineer" everywhere (hero, Lonestone role, home title, JSON-LD `jobTitle`, llms.txt). Easilys takes the same label (Nicolas, 2026-12-02); Sogeti's "Work-Study Program" stays as it was.
 
 ## Product Principles
 

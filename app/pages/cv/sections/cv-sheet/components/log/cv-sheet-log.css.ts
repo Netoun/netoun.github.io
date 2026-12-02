@@ -4,12 +4,15 @@ import { weight } from "@styles/weight";
 import { LINE_HEIGHT, dotoLabel, sheetPx } from "../../cv-sheet-metrics";
 
 export const log = style({
+  flexGrow: 1,
   display: "flex",
   flexDirection: "column",
   margin: 0,
   padding: 0,
   listStyle: "none",
 });
+
+const CLIENT_GAP = 6;
 
 const row = {
   display: "grid",
@@ -18,6 +21,10 @@ const row = {
 
 export const job = style({
   ...row,
+  flexGrow: 1,
+  selectors: {
+    "&:last-child": { flexGrow: 2 },
+  },
   gridTemplateColumns: `${sheetPx(16)} minmax(0, 1fr)`,
 });
 
@@ -85,7 +92,7 @@ export const text = style({
 export const clients = style({
   display: "flex",
   flexDirection: "column",
-  margin: 0,
+  margin: `${sheetPx(CLIENT_GAP)} 0 0`,
   padding: 0,
   listStyle: "none",
 });
@@ -94,6 +101,12 @@ export const client = style({
   ...row,
   gridTemplateColumns: `${sheetPx(14)} minmax(0, 1fr)`,
 });
+
+// Padding on the text, not a gap on the list: the lane beside it has to run through.
+export const clientText = style([
+  text,
+  { selectors: { [`${client}:not(:last-child) > &`]: { paddingBottom: sheetPx(CLIENT_GAP) } } },
+]);
 
 export const clientTitle = style({
   ...weight(600),

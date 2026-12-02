@@ -27,6 +27,7 @@ import {
   CV_JOBS,
   CV_LEAD,
   CV_NAME,
+  CV_PRACTICE_ORDER,
   CV_PROJECTS,
   CV_SITE_ONLY_PROJECTS,
   CV_TAGLINE,
@@ -111,6 +112,12 @@ function copyOf(copy: Record<string, string>, key: string): string {
   return text;
 }
 
+function practiceOf(id: string): CvPractice {
+  const practice = PRACTICES.find((entry) => entry.id === id);
+  if (practice === undefined) throw new Error(`skills-data.ts has no practice "${id}"`);
+  return { title: practice.title, tools: practice.with };
+}
+
 const toTools = (names: string[]): CvTool[] =>
   names.map((name) => ({ name, domain: toDomain(name) }));
 
@@ -185,7 +192,7 @@ export function toCvSheet(now: string): CvSheet {
       const tools = byDomain.get(domain) ?? [];
       return { domain, tools, share: tools.length / largest };
     }).filter((group) => group.tools.length > 0),
-    practices: PRACTICES.map((practice) => ({ title: practice.title, tools: practice.with })),
+    practices: CV_PRACTICE_ORDER.map(practiceOf),
     education: CV_EDUCATION,
     labsCount: EXPERIMENT_SLUGS.length,
   };

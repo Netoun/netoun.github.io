@@ -40,7 +40,7 @@ export const experiences: Experience[] = [
   {
     slug: "easilys",
     company: "Easilys",
-    role: "Full Stack Developer",
+    role: "Full-stack engineer",
     start: "2019-07",
     end: "2021-07",
     location: "Nantes, FR",

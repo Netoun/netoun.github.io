@@ -5,6 +5,7 @@ import { dirname, extname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, type Browser } from "playwright-core";
 import { RESUME_FILE } from "../app/features/site/data/resume.data";
+import { CV_NAME } from "../app/pages/cv/data/cv-copy.data";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CLIENT = join(ROOT, "build/client");
@@ -80,12 +81,17 @@ try {
     throw new Error(`The sheet runs ${sheet.overflow}px past its A4 page: trim the copy`);
   }
 
+  // The route keeps the site's "Netoun - [page]" title; the file carries the name a reader searches.
+  await page.evaluate((title) => {
+    document.title = title;
+  }, `${CV_NAME} - CV`);
   await page.pdf({
     path: PDF,
     format: "A4",
     margin: { top: 0, right: 0, bottom: 0, left: 0 },
     printBackground: true,
     pageRanges: "1",
+    tagged: true,
   });
   await writeFile(LOCK, `${JSON.stringify({ fingerprint: sheet.fingerprint }, null, 2)}\n`);
   const { size: bytes } = await stat(PDF);

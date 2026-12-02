@@ -78,7 +78,7 @@ Interactive CSS 3D, canvas and shader experiments, each live with its source cod
 - Projects: DigiLog (lead developer: extraction of structured data from traffic regulations for local authorities), Desoutter, Cuevr, Mon Rét@b' d'abord
 
 ### Easilys (Jul 2019 - Jul 2021)
-- Role: Full Stack Developer
+- Role: Full-stack engineer
 - Location: Nantes, FR
 
 ### Sogeti (Sep 2017 - Jul 2019)

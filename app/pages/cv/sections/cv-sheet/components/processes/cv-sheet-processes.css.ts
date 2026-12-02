@@ -5,7 +5,9 @@ import { laneColors } from "@/features/experiences/components/experience-log/exp
 import { dotoLabel, sheetPx } from "../../cv-sheet-metrics";
 
 export const grid = style({
+  flexGrow: 1,
   display: "grid",
+  alignContent: "space-between",
   gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
   gap: `${sheetPx(14)} ${sheetPx(16)}`,
   margin: 0,
@@ -17,7 +19,7 @@ export const process = style({
   display: "flex",
   flexDirection: "column",
   minWidth: 0,
-  paddingTop: sheetPx(6),
+  paddingTop: sheetPx(9),
   borderTop: `1px solid ${vars.colors.cardBorder}`,
 });
 
@@ -62,7 +64,7 @@ export const text = style({
 });
 
 export const foot = style({
-  margin: 0,
+  margin: `${sheetPx(4)} 0 0`,
   color: vars.colors.mutedForeground,
 });
 

@@ -32,7 +32,7 @@ export function CvSheetLog({ jobs }: CvSheetLogProps) {
                 {job.clients.map((client) => (
                   <li key={client.title} className={styles.client}>
                     <CvSheetLane domain={client.domain} />
-                    <p className={styles.text}>
+                    <p className={styles.clientText}>
                       <span className={styles.clientTitle}>{client.title}</span> — {client.text}
                     </p>
                   </li>

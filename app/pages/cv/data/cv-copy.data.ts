@@ -37,6 +37,9 @@ export const CV_PROJECTS: Record<string, string> = {
     "Full-stack starter kit for web apps, SaaS and websites, on React and NestJS.",
 };
 
+// Client-backed practices first: the sheet prints titles and tools only, without the site's receipts.
+export const CV_PRACTICE_ORDER: string[] = ["pipelines", "evals", "llmops", "agents"];
+
 export const CV_EDUCATION: CvEducation[] = [
   { degree: "Master's degree", school: "EPSI", place: "Nantes" },
 ];

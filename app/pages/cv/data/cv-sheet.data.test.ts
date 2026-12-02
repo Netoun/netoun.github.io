@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { experiences } from "@/features/experiences/data/experiences-data";
 import { projects } from "@/features/projects/data/projects-data";
-import { STACK_TOOLS } from "@/features/skills/data/skills-data";
+import { PRACTICES, STACK_TOOLS } from "@/features/skills/data/skills-data";
 import {
   CV_CLIENTS,
   CV_FOLDED_CLIENTS,
   CV_JOBS,
+  CV_PRACTICE_ORDER,
   CV_PROJECTS,
   CV_SITE_ONLY_PROJECTS,
 } from "./cv-copy.data";
@@ -22,6 +23,10 @@ describe("cv copy", () => {
     expect(sorted([...Object.keys(CV_PROJECTS), ...CV_SITE_ONLY_PROJECTS])).toEqual(
       sorted(projects.map((p) => p.slug)),
     );
+  });
+
+  it("orders every practice, and no other", () => {
+    expect(sorted(CV_PRACTICE_ORDER)).toEqual(sorted(PRACTICES.map((practice) => practice.id)));
   });
 });
 

@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { siteStatus } from "@/features/site/data/site-status.data";
 import { cvFingerprint, toCvSheet } from "../../data/cv-sheet.data";
 import { CvSheetEducation } from "./components/education/cv-sheet-education.component";
@@ -29,13 +30,19 @@ export function CvSheetSection() {
           <div className={styles.rule} />
           <div className={styles.columns}>
             <div className={styles.column}>
-              <section className={styles.block} aria-labelledby="cv-experience">
+              <section
+                className={clsx(styles.block, styles.spare.experience)}
+                aria-labelledby="cv-experience"
+              >
                 <CvSheetTitle id="cv-experience" command="git log --graph">
                   Experience
                 </CvSheetTitle>
                 <CvSheetLog jobs={sheet.jobs} />
               </section>
-              <section className={styles.block} aria-labelledby="cv-projects">
+              <section
+                className={clsx(styles.block, styles.spare.projects)}
+                aria-labelledby="cv-projects"
+              >
                 <CvSheetTitle id="cv-projects" command="netoun ps --projects">
                   Projects
                 </CvSheetTitle>
